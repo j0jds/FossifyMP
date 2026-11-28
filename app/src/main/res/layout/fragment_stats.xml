@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.fossify.musicplayer.fragments.StatsFragment xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/stats_fragment_holder"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <WebView
+        android:id="@+id/stats_webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</org.fossify.musicplayer.fragments.StatsFragment>

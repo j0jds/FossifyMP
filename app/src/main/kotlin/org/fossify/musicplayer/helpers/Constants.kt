@@ -53,6 +53,7 @@ const val PLAYBACK_SETTING = "playback_setting"
 const val AUTOPLAY = "autoplay"
 const val SHOW_FILENAME = "show_filename"
 const val SWAP_PREV_NEXT = "swap_prev_next"
+const val SCROBBLING_ENABLED = "scrobbling_enabled"
 const val LAST_SLEEP_TIMER_SECONDS = "last_sleep_timer_seconds"
 const val SLEEP_IN_TS = "sleep_in_ts"
 const val EQUALIZER_PRESET = "EQUALIZER_PRESET"
@@ -80,12 +81,13 @@ const val TAB_ARTISTS = 4
 const val TAB_ALBUMS = 8
 const val TAB_TRACKS = 16
 const val TAB_GENRES = 32
+const val TAB_STATS = 128
 const val ACTIVITY_PLAYLIST_FOLDER = 64
 
 const val FLAG_MANUAL_CACHE = 1
 const val FLAG_IS_CURRENT = 2
 
-const val ALL_TABS_MASK = TAB_PLAYLISTS or TAB_FOLDERS or TAB_ARTISTS or TAB_ALBUMS or TAB_TRACKS
+const val ALL_TABS_MASK = TAB_PLAYLISTS or TAB_FOLDERS or TAB_ARTISTS or TAB_ALBUMS or TAB_TRACKS or TAB_STATS
 
 val tabsList: ArrayList<Int>
     get() = arrayListOf(
@@ -94,7 +96,8 @@ val tabsList: ArrayList<Int>
         TAB_ARTISTS,
         TAB_ALBUMS,
         TAB_TRACKS,
-        TAB_GENRES
+        TAB_GENRES,
+        TAB_STATS
     )
 
 // use custom sorting constants, there are too many app specific ones

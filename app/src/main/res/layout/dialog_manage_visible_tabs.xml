@@ -60,5 +60,13 @@
             android:paddingTop="@dimen/activity_margin"
             android:paddingBottom="@dimen/activity_margin"
             android:text="@string/genres" />
+
+        <org.fossify.commons.views.MyAppCompatCheckbox
+            android:id="@+id/manage_visible_tabs_stats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/activity_margin"
+            android:paddingBottom="@dimen/activity_margin"
+            android:text="@string/stats" />
     </LinearLayout>
 </ScrollView>

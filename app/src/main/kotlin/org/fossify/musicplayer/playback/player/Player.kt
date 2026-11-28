@@ -19,6 +19,7 @@ import org.fossify.musicplayer.helpers.EXTRA_OPEN_PLAYER
 import org.fossify.musicplayer.helpers.SEEK_INTERVAL_MS
 import org.fossify.musicplayer.playback.PlaybackService
 import org.fossify.musicplayer.playback.PlaybackService.Companion.updatePlaybackInfo
+import org.fossify.musicplayer.playback.ScrobbleTracker
 import org.fossify.musicplayer.playback.SimpleEqualizer
 import org.fossify.musicplayer.playback.getCustomLayout
 import org.fossify.musicplayer.playback.getMediaSessionCallback
@@ -32,6 +33,7 @@ internal fun PlaybackService.initializeSessionAndPlayer(
 ) {
     player = initializePlayer(handleAudioFocus, handleAudioBecomingNoisy)
     playerListener = getPlayerListener()
+    scrobbleTracker = ScrobbleTracker(this)
     mediaSession =
         MediaLibraryService.MediaLibrarySession.Builder(this, player, getMediaSessionCallback())
             .setSessionActivity(getSessionActivityIntent())
@@ -39,6 +41,7 @@ internal fun PlaybackService.initializeSessionAndPlayer(
 
     withPlayer {
         addListener(playerListener)
+        addListener(scrobbleTracker)
         setRepeatMode(config.playbackSetting)
         setPlaybackSpeed(config.playbackSpeed)
         shuffleModeEnabled = config.isShuffleEnabled

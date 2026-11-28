@@ -161,6 +161,21 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/settings_scrobbling_holder"
+                style="@style/SettingsHolderSwitchStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <org.fossify.commons.views.MyMaterialSwitch
+                    android:id="@+id/settings_scrobbling"
+                    style="@style/SettingsSwitchStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scrobble_played_tracks" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/settings_swap_prev_next_holder"
                 style="@style/SettingsHolderSwitchStyle"
                 android:layout_width="match_parent"

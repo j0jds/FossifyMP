@@ -11,6 +11,7 @@ import org.fossify.musicplayer.databinding.*
 import org.fossify.musicplayer.extensions.getVisibleTabs
 import org.fossify.musicplayer.fragments.MyViewPagerFragment
 import org.fossify.musicplayer.fragments.PlaylistsFragment
+import org.fossify.musicplayer.fragments.StatsFragment
 import org.fossify.musicplayer.fragments.TracksFragment
 import org.fossify.musicplayer.helpers.*
 
@@ -29,6 +30,7 @@ class ViewPagerAdapter(val activity: SimpleActivity) : PagerAdapter() {
             TAB_ALBUMS -> FragmentAlbumsBinding.inflate(layoutInflater, container, false).root
             TAB_TRACKS -> FragmentTracksBinding.inflate(layoutInflater, container, false).root
             TAB_GENRES -> FragmentGenresBinding.inflate(layoutInflater, container, false).root
+            TAB_STATS -> FragmentStatsBinding.inflate(layoutInflater, container, false).root
             else -> throw IllegalArgumentException("Unknown tab: $tab")
         }
 
@@ -62,6 +64,8 @@ class ViewPagerAdapter(val activity: SimpleActivity) : PagerAdapter() {
     fun getFragmentAt(position: Int): MyViewPagerFragment? = items.get(position)
 
     fun getPlaylistsFragment() = fragments.find { it is PlaylistsFragment }
+
+    fun getStatsFragment() = fragments.find { it is StatsFragment } as? StatsFragment
 
     fun getTracksFragment() = fragments.find { it is TracksFragment }
 }

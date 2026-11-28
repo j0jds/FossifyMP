@@ -24,6 +24,10 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getInt(SHOW_FILENAME, SHOW_FILENAME_IF_UNAVAILABLE)
         set(showFilename) = prefs.edit().putInt(SHOW_FILENAME, showFilename).apply()
 
+    var scrobblingEnabled: Boolean
+        get() = prefs.getBoolean(SCROBBLING_ENABLED, true)
+        set(scrobblingEnabled) = prefs.edit().putBoolean(SCROBBLING_ENABLED, scrobblingEnabled).apply()
+
     var swapPrevNext: Boolean
         get() = prefs.getBoolean(SWAP_PREV_NEXT, false)
         set(swapPrevNext) = prefs.edit().putBoolean(SWAP_PREV_NEXT, swapPrevNext).apply()

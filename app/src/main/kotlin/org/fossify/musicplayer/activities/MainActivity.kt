@@ -23,6 +23,7 @@ import org.fossify.musicplayer.R
 import org.fossify.musicplayer.adapters.ViewPagerAdapter
 import org.fossify.musicplayer.databinding.ActivityMainBinding
 import org.fossify.musicplayer.dialogs.NewPlaylistDialog
+import org.fossify.musicplayer.fragments.StatsFragment
 import org.fossify.musicplayer.dialogs.SelectPlaylistDialog
 import org.fossify.musicplayer.dialogs.SleepTimerCustomDialog
 import org.fossify.musicplayer.extensions.*
@@ -37,6 +38,8 @@ import java.io.FileOutputStream
 
 class MainActivity : SimpleMusicActivity() {
     private val PICK_IMPORT_SOURCE_INTENT = 1
+    private val PICK_SCROBBLES_INTENT = 2
+    private val SAVE_SCROBBLES_INTENT = 3
 
     private var bus: EventBus? = null
     private var storedShowTabs = 0
@@ -100,6 +103,7 @@ class MainActivity : SimpleMusicActivity() {
         getAllFragments().forEach {
             it.setupColors(properTextColor, properPrimaryColor)
         }
+        getAdapter()?.getStatsFragment()?.refreshIfStale()
 
         if (storedExcludedFolders != config.excludedFolders.hashCode()) {
             refreshAllFragments()
@@ -136,6 +140,7 @@ class MainActivity : SimpleMusicActivity() {
         binding.mainMenu.requireToolbar().menu.apply {
             val tab = getVisibleTabs()[position]
             val isPlaylistFragment = tab == TAB_PLAYLISTS
+            findItem(R.id.sort).isVisible = tab != TAB_STATS
             findItem(R.id.create_new_playlist).isVisible = isPlaylistFragment
             findItem(R.id.create_playlist_from_folder).isVisible = isPlaylistFragment
             findItem(R.id.import_playlist).isVisible = isPlaylistFragment
@@ -240,6 +245,7 @@ class MainActivity : SimpleMusicActivity() {
                     it.finishActMode()
                 }
                 refreshMenuItems(position)
+                getAdapter()?.getFragmentAt(position)?.let { (it as? StatsFragment)?.refreshIfStale() }
             }
         })
         binding.viewPager.currentItem = config.lastUsedViewPagerPage
@@ -297,6 +303,7 @@ class MainActivity : SimpleMusicActivity() {
             TAB_ARTISTS -> org.fossify.commons.R.drawable.ic_person_vector
             TAB_ALBUMS -> R.drawable.ic_album_vector
             TAB_GENRES -> R.drawable.ic_genre_vector
+            TAB_STATS -> R.drawable.ic_stats_vector
             else -> R.drawable.ic_music_note_vector
         }
 
@@ -310,6 +317,7 @@ class MainActivity : SimpleMusicActivity() {
             TAB_ARTISTS -> R.string.artists
             TAB_ALBUMS -> R.string.albums
             TAB_GENRES -> R.string.genres
+            TAB_STATS -> R.string.stats
             else -> R.string.tracks
         }
 
@@ -355,6 +363,67 @@ class MainActivity : SimpleMusicActivity() {
         super.onActivityResult(requestCode, resultCode, resultData)
         if (requestCode == PICK_IMPORT_SOURCE_INTENT && resultCode == RESULT_OK && resultData?.data != null) {
             tryImportPlaylistFromFile(resultData.data!!)
+        } else if (requestCode == PICK_SCROBBLES_INTENT && resultCode == RESULT_OK && resultData?.data != null) {
+            importScrobbles(resultData.data!!)
+        } else if (requestCode == SAVE_SCROBBLES_INTENT && resultCode == RESULT_OK && resultData?.data != null) {
+            exportScrobbles(resultData.data!!)
+        }
+    }
+
+    /** Called from the stats tab: pick a lastfmstats/MineFM JSON to merge into the history. */
+    fun pickScrobblesToImport() {
+        Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "application/octet-stream"))
+            try {
+                startActivityForResult(this, PICK_SCROBBLES_INTENT)
+            } catch (e: ActivityNotFoundException) {
+                toast(org.fossify.commons.R.string.system_service_disabled, Toast.LENGTH_LONG)
+            } catch (e: Exception) {
+                showErrorToast(e)
+            }
+        }
+    }
+
+    /** Called from the stats tab: save the scrobbles JSON (same format MineFM reads). */
+    fun saveScrobblesAs(fileName: String) {
+        Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/json"
+            putExtra(Intent.EXTRA_TITLE, fileName)
+            try {
+                startActivityForResult(this, SAVE_SCROBBLES_INTENT)
+            } catch (e: ActivityNotFoundException) {
+                toast(org.fossify.commons.R.string.system_service_disabled, Toast.LENGTH_LONG)
+            } catch (e: Exception) {
+                showErrorToast(e)
+            }
+        }
+    }
+
+    private fun importScrobbles(uri: Uri) {
+        ensureBackgroundThread {
+            try {
+                val result = contentResolver.openInputStream(uri)!!.use { ScrobbleStore.getInstance(this).importFrom(it) }
+                runOnUiThread {
+                    toast(getString(R.string.scrobbles_imported, result.added, result.total), Toast.LENGTH_LONG)
+                    getAdapter()?.getStatsFragment()?.reloadNow()
+                }
+            } catch (e: Exception) {
+                runOnUiThread { toast(R.string.scrobbles_invalid_file, Toast.LENGTH_LONG) }
+            }
+        }
+    }
+
+    private fun exportScrobbles(uri: Uri) {
+        ensureBackgroundThread {
+            try {
+                contentResolver.openOutputStream(uri, "wt")!!.use { ScrobbleStore.getInstance(this).exportTo(it) }
+                runOnUiThread { toast(R.string.scrobbles_saved) }
+            } catch (e: Exception) {
+                runOnUiThread { showErrorToast(e) }
+            }
         }
     }
 

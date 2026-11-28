@@ -2,6 +2,11 @@
 <resources>
     <string name="app_launcher_name">Reprodutor de Música</string>
     <string name="playlist_empty">Sua lista de reprodução está vazia</string>
+    <string name="stats">Estatísticas</string>
+    <string name="scrobble_played_tracks">Registrar músicas tocadas (estatísticas de escuta)</string>
+    <string name="scrobbles_imported">%1$d novos scrobbles importados (%2$d no total)</string>
+    <string name="scrobbles_saved">Scrobbles salvos</string>
+    <string name="scrobbles_invalid_file">Este arquivo não é um JSON de scrobbles válido</string>
     <string name="rename_song">Renomear música</string>
     <string name="rename_song_error">Ocorreu um erro ao renomear</string>
     <string name="rename_song_empty">Por favor, preencha todos os campos</string>

@@ -42,6 +42,7 @@ class SettingsActivity : SimpleControllerActivity() {
         setupLanguage()
         setupManageExcludedFolders()
         setupManageShownTabs()
+        setupScrobbling()
         setupSwapPrevNext()
         setupReplaceTitle()
         updateTextColors(binding.settingsNestedScrollview)
@@ -81,6 +82,14 @@ class SettingsActivity : SimpleControllerActivity() {
         settingsLanguageHolder.beVisibleIf(isTiramisuPlus())
         settingsLanguageHolder.setOnClickListener {
             launchChangeAppLanguageIntent()
+        }
+    }
+
+    private fun setupScrobbling() = binding.apply {
+        settingsScrobbling.isChecked = config.scrobblingEnabled
+        settingsScrobblingHolder.setOnClickListener {
+            settingsScrobbling.toggle()
+            config.scrobblingEnabled = settingsScrobbling.isChecked
         }
     }
 

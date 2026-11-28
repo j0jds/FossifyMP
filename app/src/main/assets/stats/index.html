@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0c0f" />
+    <title>MineFM — suas estatísticas de escuta</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0c0f'/%3E%3Cpath d='M16 5l9 5v12l-9 5-9-5V10z' fill='%2384e05f'/%3E%3Cpath d='M16 5l9 5-9 5-9-5z' fill='%23b9f59f'/%3E%3Cpath d='M16 15v12l-9-5V10z' fill='%2340a63e'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#overview" aria-label="MineFM">
+          <svg class="brand__cube" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#2f8a33" />
+            <path d="M16 3l11 6-11 6-11-6z" fill="#b9f59f" />
+            <path d="M16 15l11-6v14l-11 6z" fill="#4cc04a" />
+            <path d="M16 15v14l-11-6V9z" fill="#84e05f" />
+          </svg>
+          <span class="brand__name">MINE<b>FM</b></span>
+        </a>
+
+        <nav class="tabs" id="tabs" role="tablist" aria-label="Seções">
+          <button class="tab is-active" role="tab" data-tab="overview">
+            Visão geral
+          </button>
+          <button class="tab" role="tab" data-tab="artists">Artistas</button>
+          <button class="tab" role="tab" data-tab="tracks">Faixas</button>
+          <button class="tab" role="tab" data-tab="albums">Álbuns</button>
+          <button class="tab" role="tab" data-tab="history">Histórico</button>
+        </nav>
+
+        <div class="topbar__actions">
+          <button class="btn btn--ghost" id="loadBtn" type="button" title="Importar um JSON do lastfmstats (mescla com seus scrobbles)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Importar</span>
+          </button>
+          <button class="btn btn--ghost" id="exportBtn" type="button" title="Salvar seus scrobbles como JSON (formato lastfmstats)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Exportar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" hidden>
+      <section class="hero" id="hero"></section>
+
+      <div
+        class="rangebar"
+        id="rangebar"
+        role="group"
+        aria-label="Período"
+      ></div>
+
+      <section class="view is-active" id="view-overview"></section>
+      <section class="view" id="view-artists"></section>
+      <section class="view" id="view-tracks"></section>
+      <section class="view" id="view-albums"></section>
+      <section class="view" id="view-history"></section>
+
+      <footer class="footer">
+        <span>MineFM</span> · scrobbles gerados pelo seu player
+      </footer>
+    </main>
+
+    <section class="landing" id="landing">
+      <div class="landing__card" id="dropzone">
+        <div class="landing__icon" id="landingIcon">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3l11 6v14l-11 6-11-6V9z" fill="#2f8a33" />
+            <path d="M16 3l11 6-11 6-11-6z" fill="#b9f59f" />
+            <path d="M16 15l11-6v14l-11 6z" fill="#4cc04a" />
+            <path d="M16 15v14l-11-6V9z" fill="#84e05f" />
+          </svg>
+        </div>
+        <h1 id="landingTitle">Carregando seus scrobbles…</h1>
+        <p id="landingText">Lendo seus scrobbles.</p>
+        <button class="btn btn--primary" id="landingPick" type="button" hidden>Importar JSON do lastfmstats</button>
+      </div>
+    </section>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer__scrim" data-close></div>
+      <div
+        class="drawer__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Detalhes"
+      >
+        <button class="drawer__close" data-close aria-label="Fechar">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+        <div class="drawer__body" id="drawerBody"></div>
+      </div>
+    </aside>
+
+    <div class="tip" id="tip" role="tooltip"></div>
+    
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
